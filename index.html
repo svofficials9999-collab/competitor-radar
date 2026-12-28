@@ -144,7 +144,7 @@ function chips(){
   return '<button class="chip'+(F===x[0]?' on':'')+'" onclick="setF(\''+x[0]+'\')">'+x[1]+'</button>'}).join('');
 }
 function setF(f){F=f;chips();render()}
-function setLang(){L=(L==='en')?'te':'en';document.getElementById('lang').textContent=(L==='en'?'తెలుగు':'English');document.documentElement.lang=L;chrome();render()}
+function setLang(){L=(L==='en')?'te':'en';document.getElementById('lang').textContent=(L==='en'?'తెలుగు':'English');document.documentElement.lang=L;chips();chrome();render()}
 function chrome(){
  var t=T[L];
  document.getElementById('sub').innerHTML=t.sub;
