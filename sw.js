@@ -1,5 +1,5 @@
-var CACHE = 'competitor-radar-v19';
-var ASSETS = ['./','./index.html','./manifest.webmanifest','./share.png',
+var CACHE = 'competitor-radar-v20';
+var ASSETS = ['./','./index.html','./data.json','./manifest.webmanifest','./share.png',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png',
  './fonts/ntr-telugu.woff2','./fonts/ntr-latin.woff2','./fonts/ramabhadra-telugu.woff2','./fonts/ramabhadra-latin.woff2','./fonts/manrope-latin.woff2'];
 self.addEventListener('message',function(e){if(e.data==='skipWaiting')self.skipWaiting()});
@@ -14,6 +14,14 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (req.url.indexOf('data.json') >= 0) {
+    e.respondWith(fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put('./data.json', copy) });
+      return res;
+    }).catch(function () { return caches.match('./data.json') }));
+    return;
+  }
   if (req.mode === 'navigate') {
     e.respondWith(fetch(new Request(req.url, {cache: 'reload', credentials: 'same-origin'})).then(function (res) {
       var copy = res.clone();
