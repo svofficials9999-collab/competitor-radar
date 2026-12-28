@@ -23,13 +23,10 @@
 <meta name="twitter:title" content="Competitor Radar · West Hyderabad">
 <meta name="twitter:image" content="https://svofficials9999-collab.github.io/competitor-radar/share.png">
 <style>
-@font-face{font-family:'NTR';src:url('fonts/ntr-telugu.woff2') format('woff2');font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
-@font-face{font-family:'NTR';src:url('fonts/ntr-latin.woff2') format('woff2');font-display:swap;unicode-range:U+0000-00FF}
-@font-face{font-family:'Ramabhadra';src:url('fonts/ramabhadra-telugu.woff2') format('woff2');font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
-@font-face{font-family:'Ramabhadra';src:url('fonts/ramabhadra-latin.woff2') format('woff2');font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:'Noto Telugu';src:url('fonts/nst-telugu.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
 @font-face{font-family:'Manrope';src:url('fonts/manrope-latin.woff2') format('woff2');font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#070B16;--bg2:#0A1226;--card:#0F1A33;--card2:#131F3D;--line:rgba(255,255,255,.08);--gold:#E8C86A;--gold2:#B98F2F;--txt:#EEF2FA;--dim:#95A3C0;--ok:#37D39B;--warn:#F0B429;--bad:#FF7A7A;--f-en:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f-te-head:'NTR','Mandali',serif;--f-te-body:'Ramabhadra','Mandali',serif;--r:18px}
+:root{--bg:#070B16;--bg2:#0A1226;--card:#0F1A33;--card2:#131F3D;--line:rgba(255,255,255,.08);--gold:#E8C86A;--gold2:#B98F2F;--txt:#EEF2FA;--dim:#95A3C0;--ok:#37D39B;--warn:#F0B429;--bad:#FF7A7A;--f-en:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f-te-head:'Noto Telugu',sans-serif;--f-te-body:'Noto Telugu',sans-serif;--r:18px}
 html,body{margin:0;padding:0}
 body{background:radial-gradient(140% 50% at 50% -8%,#16264D 0,#0A1226 42%,var(--bg) 100%) no-repeat,var(--bg);color:var(--txt);font-family:var(--f-en);font-size:15px;line-height:1.5;padding-bottom:110px;-webkit-font-smoothing:antialiased}
 body.te{font-family:var(--f-te-body);font-size:16.5px;line-height:1.95;letter-spacing:.01em}
@@ -200,6 +197,117 @@ body.te .dlhint{font-family:var(--f-te-body);font-size:14px;line-height:1.7}
 @media(max-width:430px){#shareTxt{display:none}.sharepill{padding:7px 9px;margin-left:6px}.brand-t{font-size:15.5px}}
 .sharepill svg{width:15px;height:15px;stroke:currentColor}
 body.te .sharepill{font-family:var(--f-te-body);font-size:12px}
+
+/* ================= DESIGN SYSTEM v2 ================= */
+:root{
+ --bg:#070C18; --bg2:#0B1226; --bg3:#101A33;
+ --surface-1:#0E1730; --surface-2:#14203C; --surface-3:#1B2A4C;
+ --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.12);
+ --gold:#E9C977; --gold-2:#C79B3C; --gold-soft:rgba(233,201,119,.12);
+ --accent:#3BD3A4; --accent-soft:rgba(59,211,164,.13);
+ --txt:#EFF3FB; --dim:#94A2BF; --dim-2:#6E7C9A;
+ --ok:#3BD3A4; --warn:#F0B429; --bad:#FF8A8A;
+ --r1:10px; --r2:14px; --r3:20px; --r4:26px;
+ --e1:0 1px 2px rgba(2,6,16,.5);
+ --e2:0 10px 24px rgba(2,6,16,.55);
+ --e3:0 20px 48px rgba(2,6,16,.68);
+ --f-en:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --f-te-head:'Noto Telugu',sans-serif; --f-te-body:'Noto Telugu',sans-serif;
+ --t-xs:11.5px; --t-sm:12.5px; --t-md:14px; --t-lg:16px; --t-xl:19px; --t-2xl:24px;
+}
+html,body{background:var(--bg)}
+body{
+ background:
+  radial-gradient(120% 42% at 50% -6%, rgba(58,96,190,.30) 0%, rgba(12,20,42,0) 58%) no-repeat,
+  radial-gradient(80% 40% at 8% 4%, rgba(233,201,119,.10) 0%, rgba(7,12,24,0) 60%) no-repeat,
+  linear-gradient(180deg,#0A1024 0%, #070C18 46%, #060A14 100%);
+ background-attachment:fixed;
+ color:var(--txt);
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+body{background-attachment:scroll}
+header,main,footer,.bar,.sheet{position:relative; z-index:1}
+body.te{font-family:var(--f-te-body); font-size:16.5px; line-height:1.85; letter-spacing:0}
+body.te h1,body.te h2,body.te h3,body.te .price,body.te .brand-t,body.te .seg,body.te .card-h{font-family:var(--f-te-head); letter-spacing:0}
+
+/* header */
+header{background:linear-gradient(180deg, rgba(10,16,34,.97), rgba(10,16,34,.88)); border-bottom:1px solid var(--line)}
+header.compact{box-shadow:var(--e2)}
+.brand-t{font-size:17px; letter-spacing:.01em; background:linear-gradient(180deg,#FBF0C9,#E9C977 46%,#A97C22 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 1px 0 rgba(0,0,0,.55))}
+.pill{border-radius:999px; border:1px solid rgba(233,201,119,.4); background:rgba(233,201,119,.09); color:var(--gold); font-size:var(--t-sm); font-weight:700; padding:8px 12px; min-height:38px; transition:transform .16s ease, background .16s ease}
+.pill:active{transform:scale(.96)}
+
+/* stats + corridors */
+.stat,.corr,.searchbox,.seg,.chip,.note,.card,.install,.dlbtn,.addbtn,.sheet{
+ transition:background .18s ease, border-color .18s ease, transform .16s ease, box-shadow .18s ease;
+}
+.stat{background:linear-gradient(180deg,var(--surface-2),var(--surface-1)); border:1px solid var(--line); border-radius:var(--r2); box-shadow:var(--e1)}
+.stat b{font-size:var(--t-xl); color:var(--gold)}
+.stat span{font-size:var(--t-xs); color:var(--dim); letter-spacing:.02em}
+.corr{background:linear-gradient(180deg,var(--surface-2),var(--surface-1)); border:1px solid var(--line); border-radius:var(--r2); box-shadow:var(--e1)}
+.corr.on{border-color:rgba(233,201,119,.55); background:linear-gradient(180deg, rgba(233,201,119,.16), rgba(233,201,119,.06)); box-shadow:0 8px 22px rgba(233,201,119,.14)}
+.corr:active{transform:scale(.985)}
+.corr b{font-size:var(--t-md); color:var(--txt)}
+.corr s{text-decoration:none; font-size:var(--t-xs); color:var(--dim); line-height:1.45}
+
+/* search + segmented */
+.searchbox{background:var(--surface-1); border:1px solid var(--line); border-radius:var(--r2); box-shadow:var(--e1)}
+.searchbox:focus-within{border-color:rgba(233,201,119,.45); box-shadow:0 0 0 3px rgba(233,201,119,.10)}
+.seg{background:var(--surface-1); border:1px solid var(--line); border-radius:var(--r2); padding:5px; gap:5px}
+.seg .seg{border:0; background:transparent; box-shadow:none; border-radius:var(--r1); min-height:40px}
+.seg .seg.on{background:linear-gradient(180deg,#F7E4A6,#C79B3C); color:#1A1205; box-shadow:var(--e1)}
+.chip{background:var(--surface-1); border:1px solid var(--line); border-radius:999px; min-height:38px; display:inline-flex; align-items:center; transition:transform .16s ease}
+.chip.on{border-color:rgba(233,201,119,.5); background:var(--gold-soft); color:var(--gold)}
+.chip:active{transform:scale(.96)}
+
+/* cards */
+.card{background:linear-gradient(180deg,var(--surface-2) 0%, var(--surface-1) 46%); border:1px solid var(--line); border-radius:var(--r3); box-shadow:var(--e2); animation:cardIn .28s ease both}
+.card.mine{border-color:rgba(59,211,164,.34); box-shadow:0 10px 26px rgba(3,10,24,.55), inset 0 0 0 1px rgba(59,211,164,.08)}
+@keyframes cardIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.card-h{font-size:var(--t-xl); line-height:1.28}
+.tag{border-radius:999px; font-size:var(--t-xs); font-weight:800; letter-spacing:.04em; padding:5px 10px; border:1px solid transparent}
+.tag.comp{background:rgba(255,255,255,.06); border-color:var(--line-2); color:#C6D2E8}
+.tag.mine{background:var(--accent-soft); border-color:rgba(59,211,164,.4); color:#8CF0C6}
+.meta{color:var(--dim); font-size:var(--t-sm)}
+.pblock{background:linear-gradient(180deg, rgba(233,201,119,.10), rgba(233,201,119,.03)); border:1px solid rgba(233,201,119,.24); border-radius:var(--r2); box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.price{font-size:26px; letter-spacing:-.01em; color:var(--gold); text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.price.bad{color:var(--bad)}
+.price.req{font-size:20px}
+.psub{font-size:var(--t-xs); color:var(--dim)}
+.row .k{font-size:var(--t-xs); color:var(--dim); letter-spacing:.02em}
+.row .v{font-size:var(--t-md)}
+.badge{border-radius:999px; font-size:10.5px; font-weight:800; padding:3px 8px; letter-spacing:.03em}
+.say{border-left:2px solid rgba(233,201,119,.45); background:rgba(233,201,119,.045); border-radius:0 var(--r2) var(--r2) 0}
+.say b{font-size:var(--t-xs); color:var(--gold); letter-spacing:.02em}
+.say p{font-size:var(--t-md)}
+body.te .say p{font-size:16px; line-height:1.8}
+.src a{border:1px solid var(--line); background:rgba(255,255,255,.035); border-radius:999px; padding:7px 11px; font-size:var(--t-xs); min-height:34px; display:inline-flex; align-items:center; gap:6px; color:#A8C6FF; text-decoration:none}
+.btn{border-radius:var(--r2); min-height:44px; font-size:var(--t-sm); font-weight:800; transition:transform .16s ease, background .16s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(180deg,#F7E4A6,#C79B3C); color:#1A1205; box-shadow:0 10px 22px rgba(233,201,119,.26)}
+.del{min-height:44px; border-radius:var(--r2)}
+
+/* download + share */
+.dlbtn{border-radius:var(--r3); box-shadow:0 14px 32px rgba(233,201,119,.26), inset 0 1px 0 rgba(255,255,255,.5); min-height:64px}
+.dlbtn:active{transform:scale(.985)}
+.dlhint{border-radius:var(--r2)}
+
+/* add sheet */
+.sheet{background:linear-gradient(180deg,var(--surface-2),var(--bg2)); border-top:1px solid var(--line-2); box-shadow:var(--e3); transition:transform .26s cubic-bezier(.22,.9,.28,1), opacity .2s ease}
+.sheet .fl{font-size:var(--t-xs); color:var(--dim); letter-spacing:.03em}
+.sheet input,.sheet select,.sheet textarea{background:var(--surface-1); border:1px solid var(--line); border-radius:var(--r2); min-height:46px; font-size:var(--t-md); color:var(--txt); padding:12px 14px}
+.sheet input:focus,.sheet select:focus,.sheet textarea:focus{outline:none; border-color:rgba(233,201,119,.5); box-shadow:0 0 0 3px rgba(233,201,119,.10)}
+
+/* bar + toast + footer */
+.bar{background:linear-gradient(180deg, rgba(12,18,36,.94), rgba(8,12,26,.99)); border-top:1px solid var(--line)}
+.bar button{border-radius:var(--r2); min-height:52px; box-shadow:0 12px 26px rgba(233,201,119,.28)}
+.toast{border-radius:999px; background:rgba(20,32,60,.96); border:1px solid var(--line-2); box-shadow:var(--e2)}
+footer{border-top:1px solid var(--line); color:var(--dim-2)}
+footer b{color:var(--txt)}
+.sec h2{font-size:var(--t-xl); color:var(--gold)}
+.sec .n{font-size:var(--t-sm); color:var(--dim)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
 </style>
 </head>
 <body class="en">
@@ -307,7 +415,7 @@ en:{sub:'West Hyderabad · plots & ventures',
  tagMine:'Mine',tagComp:'Competitor',proj:'projects',
  corrs:[['','All corridors'],['nh65','NH-65 · Patancheru to Zaheerabad']],
  addBtn:'+ Add a competitor you saw',shTitle:'Add a competitor',
- f_name:'Project name',f_dev:'Developer',f_loc:'Location',f_corr:'Corridor',f_type:'Project type',kmL:'From Patancheru',distL:'District',kmU:'km by road',venture:'Venture',gated:'Gated community',f_price:'Price (₹ per sq yd or sq ft)',
+ f_name:'Project name',f_dev:'Developer',f_loc:'Location',f_corr:'Corridor',f_type:'Project type',kmL:'Distance',distL:'District',kmU:'km by road',venture:'Venture',gated:'Gated community',f_price:'Price (₹ per sq yd or sq ft)',
  f_src:'Where did you see this price?',f_appr:'RERA / DTCP number',f_size:'Plot sizes',f_say:'One line to tell the buyer',
  f_cancel:'Cancel',f_save:'Save on this phone',tagLocal:'My entry',del:'Remove this entry',saved:'Saved on this phone',
  installTxt:'Install this app on your phone — it then opens without internet.',dlSub:'One tap install. Opens without internet after that.',dlIOS:'iPhone: tap Share at the bottom of Safari, then Add to Home Screen.',dlAnd:'Chrome: tap the three dots at the top right, then Install app or Add to Home screen.',dlWa:'WhatsApp\'s browser cannot install apps. Tap the three dots at the top right, choose Open in Chrome, then install from there.',dlCopy:'Copy link',dlCopied:'Link copied',share:'Share',shareText:'NH-65 venture competitors: prices, approvals and sizes in one page.',
@@ -327,7 +435,7 @@ te:{sub:'వెస్ట్ హైదరాబాద్ · ప్లాట్ల
  tagMine:'నాది',tagComp:'పోటీదారు',proj:'ప్రాజెక్టులు',
  corrs:[['','అన్ని కారిడార్లు'],['nh65','NH-65 · పటాన్‌చేరు నుంచి జహీరాబాద్']],
  addBtn:'＋ మీరు చూసిన పోటీదారు చేర్చు',shTitle:'పోటీదారు చేర్చు',
- f_name:'ప్రాజెక్ట్ పేరు',f_dev:'డెవలపర్',f_loc:'లొకేషన్',f_corr:'కారిడార్',f_type:'ప్రాజెక్ట్ రకం',kmL:'పటాన్‌చేరు నుంచి',distL:'జిల్లా',kmU:'కి.మీ (రోడ్డు మీద)',venture:'వెంచర్',gated:'గేటెడ్ కమ్యూనిటీ',f_price:'ధర (₹ / చదరపు గజం లేదా అడుగు)',
+ f_name:'ప్రాజెక్ట్ పేరు',f_dev:'డెవలపర్',f_loc:'లొకేషన్',f_corr:'కారిడార్',f_type:'ప్రాజెక్ట్ రకం',kmL:'దూరం',distL:'జిల్లా',kmU:'కి.మీ (రోడ్డు మీద)',venture:'వెంచర్',gated:'గేటెడ్ కమ్యూనిటీ',f_price:'ధర (₹ / చదరపు గజం లేదా అడుగు)',
  f_src:'ఈ ధర ఎక్కడ చూసారు?',f_appr:'RERA / DTCP నంబర్',f_size:'ప్లాట్ సైజులు',f_say:'బయ్యర్ కి ఒక లైన్',
  f_cancel:'వద్దు',f_save:'ఈ ఫోన్ లో సేవ్ చేయి',tagLocal:'నా ఎంట్రీ',del:'ఈ ఎంట్రీ తీసేయి',saved:'ఈ ఫోన్ లో సేవ్ అయింది',
  installTxt:'ఈ యాప్ ని ఫోన్ లో ఇన్‌స్టాల్ చేసుకోండి. తర్వాత ఇంటర్నెట్ లేకుండా కూడా ఓపెన్ అవుతుంది.',dlSub:'ఒక్క నొక్కుడుతో ఇన్‌స్టాల్. తర్వాత ఇంటర్నెట్ లేకుండా కూడా ఓపెన్ అవుతుంది.',dlIOS:'iPhone: Safari లో కింద ఉన్న Share నొక్కి, Add to Home Screen ఎంచుకోండి.',dlAnd:'Chrome: కుడి పైన మూడు చుక్కలు నొక్కి, Install app లేదా Add to Home screen ఎంచుకోండి.',dlWa:'WhatsApp బ్రౌజర్ లో యాప్ ఇన్‌స్టాల్ కాదు. కుడి పైన మూడు చుక్కలు నొక్కి Open in Chrome ఎంచుకోండి. అక్కడ నుంచి ఇన్‌స్టాల్ చేసుకోండి.',dlCopy:'లింక్ కాపీ చేయి',dlCopied:'లింక్ కాపీ అయింది',share:'షేర్',shareText:'NH-65 వెంచర్ల పోటీదారులు: ధరలు, అప్రూవల్స్, సైజులు ఒకే పేజీలో.',
