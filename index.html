@@ -196,6 +196,10 @@ body.te .frow .btn{font-family:var(--f-te-body);font-size:15px}
 .dlcopy{margin-top:8px;border:1px solid rgba(232,200,106,.45);background:rgba(232,200,106,.12);color:var(--gold);font-family:inherit;font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:10px;cursor:pointer}
 body.te .dlb b{font-family:var(--f-te-body);font-size:15.5px}
 body.te .dlhint{font-family:var(--f-te-body);font-size:14px;line-height:1.7}
+.sharepill{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:7px 10px}
+@media(max-width:430px){#shareTxt{display:none}.sharepill{padding:7px 9px;margin-left:6px}.brand-t{font-size:15.5px}}
+.sharepill svg{width:15px;height:15px;stroke:currentColor}
+body.te .sharepill{font-family:var(--f-te-body);font-size:12px}
 </style>
 </head>
 <body class="en">
@@ -219,10 +223,11 @@ body.te .dlhint{font-family:var(--f-te-body);font-size:14px;line-height:1.7}
   <div class="mark"><svg><use href="#i-radar"/></svg></div>
   <div class="brand"><h1 class="brand-t">COMPETITOR <b>RADAR</b></h1><div class="brand-s" id="sub">West Hyderabad · plots &amp; flats</div></div>
   <button class="pill" id="lang" onclick="setLang()">తెలుగు</button>
+ <button class="pill sharepill" onclick="shareApp()" aria-label="Share"><svg><use href="#i-link"/></svg><span id="shareTxt"></span></button>
  </div>
  <div class="stats" id="stats"></div>
  <div class="corrs" id="corrs"></div>
- <div class="searchbox"><svg><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search project, area, developer" oninput="onSearch()"></div>
+ <div class="searchbox"><svg><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search project, area, developer" oninput="onSearch(this.value)"></div>
  <div class="segwrap" id="seg"></div>
  <div class="chips" id="chips"></div>
 </div></header>
@@ -260,6 +265,21 @@ body.te .dlhint{font-family:var(--f-te-body);font-size:14px;line-height:1.7}
 <div class="toast" id="toast"></div>
 <script>
 var DATA=[],DATAVER='';
+
+function onSearch(v){Q=(v||'').trim().toLowerCase();render()}
+function shareApp(){
+ var url='https://svofficials9999-collab.github.io/competitor-radar/';
+ var t=T[L];
+ var data={title:'Competitor Radar · SV PRIME REALTY',text:t.shareText,url:url};
+ function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.className='toast show';setTimeout(function(){el.className='toast'},2200)}
+ if(navigator.share){navigator.share(data).catch(function(){copyUrl(url,toast)})}
+ else{copyUrl(url,toast)}
+}
+function copyUrl(url,toast){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){toast(T[L].dlCopied)},function(){toast(url)})}
+ else{toast(url)}
+}
+
 function loadData(){
  var u='data.json?ts='+Date.now();
  return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -290,7 +310,7 @@ en:{sub:'West Hyderabad · plots & ventures',
  f_name:'Project name',f_dev:'Developer',f_loc:'Location',f_corr:'Corridor',f_type:'Project type',kmL:'From Patancheru',distL:'District',kmU:'km by road',venture:'Venture',gated:'Gated community',f_price:'Price (₹ per sq yd or sq ft)',
  f_src:'Where did you see this price?',f_appr:'RERA / DTCP number',f_size:'Plot sizes',f_say:'One line to tell the buyer',
  f_cancel:'Cancel',f_save:'Save on this phone',tagLocal:'My entry',del:'Remove this entry',saved:'Saved on this phone',
- installTxt:'Install this app on your phone — it then opens without internet.',dlSub:'One tap install. Opens without internet after that.',dlIOS:'iPhone: tap Share at the bottom of Safari, then Add to Home Screen.',dlAnd:'Chrome: tap the three dots at the top right, then Install app or Add to Home screen.',dlWa:'WhatsApp\'s browser cannot install apps. Tap the three dots at the top right, choose Open in Chrome, then install from there.',dlCopy:'Copy link',dlCopied:'Link copied',
+ installTxt:'Install this app on your phone — it then opens without internet.',dlSub:'One tap install. Opens without internet after that.',dlIOS:'iPhone: tap Share at the bottom of Safari, then Add to Home Screen.',dlAnd:'Chrome: tap the three dots at the top right, then Install app or Add to Home screen.',dlWa:'WhatsApp\'s browser cannot install apps. Tap the three dots at the top right, choose Open in Chrome, then install from there.',dlCopy:'Copy link',dlCopied:'Link copied',share:'Share',shareText:'NH-65 venture competitors: prices, approvals and sizes in one page.',
  install:'Install',installed:'App installed. Open it from your home screen.'},
 te:{sub:'వెస్ట్ హైదరాబాద్ · ప్లాట్లు & వెంచర్లు',
  ph:'ప్రాజెక్ట్, ఏరియా, డెవలపర్ వెతకండి',
@@ -310,7 +330,7 @@ te:{sub:'వెస్ట్ హైదరాబాద్ · ప్లాట్ల
  f_name:'ప్రాజెక్ట్ పేరు',f_dev:'డెవలపర్',f_loc:'లొకేషన్',f_corr:'కారిడార్',f_type:'ప్రాజెక్ట్ రకం',kmL:'పటాన్‌చేరు నుంచి',distL:'జిల్లా',kmU:'కి.మీ (రోడ్డు మీద)',venture:'వెంచర్',gated:'గేటెడ్ కమ్యూనిటీ',f_price:'ధర (₹ / చదరపు గజం లేదా అడుగు)',
  f_src:'ఈ ధర ఎక్కడ చూసారు?',f_appr:'RERA / DTCP నంబర్',f_size:'ప్లాట్ సైజులు',f_say:'బయ్యర్ కి ఒక లైన్',
  f_cancel:'వద్దు',f_save:'ఈ ఫోన్ లో సేవ్ చేయి',tagLocal:'నా ఎంట్రీ',del:'ఈ ఎంట్రీ తీసేయి',saved:'ఈ ఫోన్ లో సేవ్ అయింది',
- installTxt:'ఈ యాప్ ని ఫోన్ లో ఇన్‌స్టాల్ చేసుకోండి. తర్వాత ఇంటర్నెట్ లేకుండా కూడా ఓపెన్ అవుతుంది.',dlSub:'ఒక్క నొక్కుడుతో ఇన్‌స్టాల్. తర్వాత ఇంటర్నెట్ లేకుండా కూడా ఓపెన్ అవుతుంది.',dlIOS:'iPhone: Safari లో కింద ఉన్న Share నొక్కి, Add to Home Screen ఎంచుకోండి.',dlAnd:'Chrome: కుడి పైన మూడు చుక్కలు నొక్కి, Install app లేదా Add to Home screen ఎంచుకోండి.',dlWa:'WhatsApp బ్రౌజర్ లో యాప్ ఇన్‌స్టాల్ కాదు. కుడి పైన మూడు చుక్కలు నొక్కి Open in Chrome ఎంచుకోండి. అక్కడ నుంచి ఇన్‌స్టాల్ చేసుకోండి.',dlCopy:'లింక్ కాపీ చేయి',dlCopied:'లింక్ కాపీ అయింది',
+ installTxt:'ఈ యాప్ ని ఫోన్ లో ఇన్‌స్టాల్ చేసుకోండి. తర్వాత ఇంటర్నెట్ లేకుండా కూడా ఓపెన్ అవుతుంది.',dlSub:'ఒక్క నొక్కుడుతో ఇన్‌స్టాల్. తర్వాత ఇంటర్నెట్ లేకుండా కూడా ఓపెన్ అవుతుంది.',dlIOS:'iPhone: Safari లో కింద ఉన్న Share నొక్కి, Add to Home Screen ఎంచుకోండి.',dlAnd:'Chrome: కుడి పైన మూడు చుక్కలు నొక్కి, Install app లేదా Add to Home screen ఎంచుకోండి.',dlWa:'WhatsApp బ్రౌజర్ లో యాప్ ఇన్‌స్టాల్ కాదు. కుడి పైన మూడు చుక్కలు నొక్కి Open in Chrome ఎంచుకోండి. అక్కడ నుంచి ఇన్‌స్టాల్ చేసుకోండి.',dlCopy:'లింక్ కాపీ చేయి',dlCopied:'లింక్ కాపీ అయింది',share:'షేర్',shareText:'NH-65 వెంచర్ల పోటీదారులు: ధరలు, అప్రూవల్స్, సైజులు ఒకే పేజీలో.',
  install:'ఇన్‌స్టాల్',installed:'యాప్ ఇన్‌స్టాల్ అయింది. హోమ్ స్క్రీన్ నుంచి ఓపెన్ చేయండి.'}};
 function esc(s){return String(s).replace(/&(?!amp;|lt;|gt;|#)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function teLines(s){var parts=String(s).split(/(?<=[.!?])\s+/);return parts.map(function(x){x=x.trim();return esc(/[.!?]$/.test(x)?x:x+'.')}).join('<br>')}
@@ -349,7 +369,7 @@ function chrome(){var t=T[L];
  renderDL();
  var rows=ALL();
  document.getElementById('stats').innerHTML=[[rows.filter(function(d){return d.mine}).length,t.mine],[rows.filter(function(d){return !d.mine}).length,t.comp],[rows.length,t.stats[2][1]]].map(function(s){return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
- document.getElementById('addBtn').textContent=t.addBtn;
+ document.getElementById('addBtn').textContent=t.addBtn;var st=document.getElementById('shareTxt');if(st)st.textContent=t.share;
  document.getElementById('shTitle').textContent=t.shTitle;
  [['l_name','f_name'],['l_dev','f_dev'],['l_loc','f_loc'],['l_corr','f_corr'],['l_price','f_price'],['l_src','f_src'],['l_appr','f_appr'],['l_size','f_size'],['l_say','f_say']].forEach(function(p){var e=document.getElementById(p[0]);if(e)e.textContent=t[p[1]]});
  document.getElementById('l_type').textContent=t.f_type;document.getElementById('f_type').options[0].text=t.venture;document.getElementById('f_type').options[1].text=t.gated;
