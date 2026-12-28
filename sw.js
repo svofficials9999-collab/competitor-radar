@@ -1,7 +1,8 @@
-var CACHE = 'competitor-radar-v12';
+var CACHE = 'competitor-radar-v13';
 var ASSETS = ['./','./index.html','./manifest.webmanifest','./share.png',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png',
  './fonts/ntr-telugu.woff2','./fonts/ntr-latin.woff2','./fonts/ramabhadra-telugu.woff2','./fonts/ramabhadra-latin.woff2','./fonts/manrope-latin.woff2'];
+self.addEventListener('message',function(e){if(e.data==='skipWaiting')self.skipWaiting()});
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS) }).then(function () { return self.skipWaiting() }));
 });
