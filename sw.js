@@ -1,4 +1,4 @@
-var CACHE = 'competitor-radar-v4';
+var CACHE = 'competitor-radar-v5';
 var ASSETS = ['./','./index.html','./manifest.webmanifest','./share.png',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png',
  './fonts/ntr-telugu.woff2','./fonts/ntr-latin.woff2','./fonts/mandali-telugu.woff2','./fonts/mandali-latin.woff2','./fonts/manrope-latin.woff2'];
@@ -14,7 +14,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(function (res) {
+    e.respondWith(fetch(new Request(req.url, {cache: 'reload', credentials: 'same-origin'})).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put('./index.html', copy) });
       return res;
