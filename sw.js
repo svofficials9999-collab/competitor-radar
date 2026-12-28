@@ -1,4 +1,4 @@
-var CACHE = 'competitor-radar-v18';
+var CACHE = 'competitor-radar-v19';
 var ASSETS = ['./','./index.html','./manifest.webmanifest','./share.png',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png',
  './fonts/ntr-telugu.woff2','./fonts/ntr-latin.woff2','./fonts/ramabhadra-telugu.woff2','./fonts/ramabhadra-latin.woff2','./fonts/manrope-latin.woff2'];
