@@ -307,7 +307,7 @@ function corrs(){var t=T[L],rows=ALL();
   var unit=(c[0]==='city')?(L==='te'?'/ చ.అడుగు':'/ sq ft'):(L==='te'?'/ చ.గజం':'/ sq yd');
   var rng=(c[0]&&nums.length)?('₹'+fmt(Math.min.apply(null,nums))+' – ₹'+fmt(Math.max.apply(null,nums))+' '+unit):'';
   return '<button class="corr'+(CORR===c[0]?' on':'')+'" onclick="setCorr(\''+c[0]+'\')"><b>'+esc(c[1])+'</b><s>'+sub.length+' '+t.proj+(rng?'<br>'+rng:'')+'</s></button>'}).join('')}
-function setCorr(k){CORR=k;corrs();render()}
+function setCorr(k){CORR=(k==='all'?'':k);corrs();render()}
 function seg(){var t=T[L],o=[['all',t.all],['mine',t.mine],['comp',t.comp]];
  document.getElementById('seg').innerHTML=o.map(function(x){return '<button class="seg'+(SEG===x[0]?' on':'')+'" onclick="setSeg(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
 function chips(){var t=T[L],o=[['',t.allTypes],['plot',t.plots],['flat',t.flats]];
