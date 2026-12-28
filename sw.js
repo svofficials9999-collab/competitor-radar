@@ -1,4 +1,4 @@
-var CACHE = 'competitor-radar-v3';
+var CACHE = 'competitor-radar-v4';
 var ASSETS = ['./','./index.html','./manifest.webmanifest','./share.png',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-512-maskable.png',
  './fonts/ntr-telugu.woff2','./fonts/ntr-latin.woff2','./fonts/mandali-telugu.woff2','./fonts/mandali-latin.woff2','./fonts/manrope-latin.woff2'];
@@ -13,14 +13,20 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put('./index.html', copy) });
+      return res;
+    }).catch(function () { return caches.match('./index.html') }));
+    return;
+  }
   e.respondWith(caches.match(req).then(function (hit) {
-    if (hit) return hit;
-    return fetch(req).then(function (res) {
+    var net = fetch(req).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy) });
       return res;
-    }).catch(function () {
-      if (req.mode === 'navigate') return caches.match('./index.html');
-    });
+    }).catch(function () { return hit });
+    return hit || net;
   }));
 });
