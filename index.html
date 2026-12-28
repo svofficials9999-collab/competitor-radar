@@ -308,6 +308,14 @@ footer b{color:var(--txt)}
 .sec h2{font-size:var(--t-xl); color:var(--gold)}
 .sec .n{font-size:var(--t-sm); color:var(--dim)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
+
+/* corridor row: never clip */
+.corrs{overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+.corrs::-webkit-scrollbar{display:none}
+.corr{flex:0 0 auto; min-width:172px; max-width:78vw; white-space:normal}
+.corr b{display:block; white-space:normal; overflow:visible; text-overflow:clip; line-height:1.35; word-break:break-word}
+.corr s{display:block; white-space:normal}
+@media(max-width:340px){.corr{min-width:150px; max-width:82vw}}
 </style>
 </head>
 <body class="en">
