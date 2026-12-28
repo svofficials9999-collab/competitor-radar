@@ -294,6 +294,7 @@ function doInstall(){if(DEF){DEF.prompt();DEF=null;document.getElementById('inst
 if(window.matchMedia('(display-mode: standalone)').matches)document.getElementById('install').className='install';
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 seg();chips();chrome();render();
+var lastY=0;window.addEventListener('scroll',function(){var y=window.scrollY||0;var h=document.querySelector('header');if(y>50&&lastY<=50)h.className='compact';else if(y<=50&&lastY>50)h.className='';lastY=y},{passive:true});
 </script>
 </body>
 </html>
