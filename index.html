@@ -461,6 +461,7 @@ body.te .stat b{font-family:var(--f-te-head); font-size:15px}
   display:block; margin-top:3px; font-family:var(--f-mono); font-size:10px; letter-spacing:.02em;
   color:var(--fg-3); text-decoration:none; white-space:normal; line-height:1.4;
 }
+.corr s .rng{white-space:nowrap; display:inline-block; font-size:9.5px; letter-spacing:0}
 .corr.on{border-color:rgba(216,244,90,.55); background:rgba(216,244,90,.07); box-shadow:0 0 0 1px rgba(216,244,90,.12) inset}
 .corr.on b{color:var(--signal)}
 body.te .corr b{font-family:var(--f-te-head); font-size:13.5px; line-height:1.4}
@@ -1042,7 +1043,7 @@ function corrs(){var t=T[L],rows=ALL();
   var nums=sub.map(function(d){return priceNum(d.price)}).filter(function(n){return n>0});
   var unit=(c[0]==='city')?(L==='te'?'/ చ.అడుగు':'/ sq ft'):(L==='te'?'/ చ.గజం':'/ sq yd');
   var rng=(c[0]&&nums.length)?('₹'+fmt(Math.min.apply(null,nums))+' – ₹'+fmt(Math.max.apply(null,nums))+' '+unit):'';
-  return '<button class="corr'+(CORR===c[0]?' on':'')+'" onclick="setCorr(\''+c[0]+'\')"><b>'+esc(c[1])+'</b><s>'+sub.length+' '+t.proj+(rng?'<br>'+rng:'')+'</s></button>'}).join('')}
+  return '<button class="corr'+(CORR===c[0]?' on':'')+'" onclick="setCorr(\''+c[0]+'\')"><b>'+esc(c[1])+'</b><s>'+sub.length+' '+t.proj+(rng?'<br><span class="rng">'+rng+'</span>':'')+'</s></button>'}).join('')}
 function setCorr(k){CORR=(k==='all'?'':k);corrs();render()}
 function seg(){var t=T[L],o=[['all',t.all],['mine',t.mine],['comp',t.comp]];
  document.getElementById('seg').innerHTML=o.map(function(x){return '<button class="seg'+(SEG===x[0]?' on':'')+'" onclick="setSeg(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')}
